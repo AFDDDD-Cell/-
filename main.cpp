@@ -1,0 +1,15 @@
+#include "core.h"
+#include "gamelog.h"
+#include "selftest.h"
+#include "window.h"
+#include "shutdown.h"
+#include <QtWidgets>
+namespace jl {QJsonObject migrationTriggerFixtureChecks(const QString&,const QString& = QString(),bool = true);QJsonObject mergeInteropChecks(const QString&);QJsonObject uiFixtureChecks(const QString&);QJsonObject databaseFixtureChecks(const QString&);QJsonObject validateUi(const QString&,const QString&,bool);}
+int main(int argc,char **argv){
+#ifdef Q_OS_WIN
+ // An absent removable drive must return a file error instead of blocking an
+ // engine behind a system "No Disk" dialog. Children inherit this process mode.
+ SetErrorMode(GetErrorMode()|SEM_FAILCRITICALERRORS);
+ if(qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM"))qputenv("QT_QPA_PLATFORM","windows:fontengine=gdi");
+#endif
+ QApplication app(argc,argv);app.setApplicationName("精良启动器");app.setApplicationVersion("53.0.0.0");auto args=app.arguments();QString report;int at=args.indexOf("--report");if(at>=0&&at+1<args.size())report=args[at+1];try{if(args.contains("--shutdown-child"))return jl::shutdownFixtureChild(args);if(args.contains("--migration-trigger-fixture")||args.contains("--merge-interop")||args.contains("--selftest")||args.contains("--server-check")||args.contains("--ui-check")||args.contains("--ui-preview")||args.contains("--ui-fixture")||args.contains("--database-fixture")||args.contains("--shutdown-fixture")){QJsonObject result;at=args.indexOf("--migration-trigger-fixture");if(at>=0&&at+1<args.size())result["migration_trigger_fixture"]=jl::migrationTriggerFixtureChecks(args[at+1]);at=args.indexOf("--merge-interop");if(at>=0&&at+1<args.size())result["merge_interop"]=jl::mergeInteropChecks(args[at+1]);if(args.contains("--selftest"))result["selftest"]=jl::nativeSelftest();at=args.indexOf("--server-check");if(at>=0&&at+1<args.size())result["server"]=jl::serverReadChecks(args[at+1]);at=args.indexOf("--ui-check");if(at>=0&&at+1<args.size())result["ui"]=jl::validateUi(qEnvironmentVariable("TL_ROOT"),args[at+1],true);at=args.indexOf("--ui-preview");if(at>=0&&at+1<args.size())result["ui"]=jl::validateUi(qEnvironmentVariable("TL_ROOT"),args[at+1],false);at=args.indexOf("--ui-fixture");if(at>=0&&at+1<args.size())result["ui_fixture"]=jl::uiFixtureChecks(args[at+1]);at=args.indexOf("--database-fixture");if(at>=0&&at+1<args.size())result["database_fixture"]=jl::databaseFixtureChecks(args[at+1]);at=args.indexOf("--shutdown-fixture");if(at>=0&&at+1<args.size())result["shutdown_fixture"]=jl::shutdownFixtureChecks(args[at+1]);bool passed=true;for(auto i=result.constBegin();i!=result.constEnd();++i)if(i.value().isObject()&&i.value().toObject().contains("ok"))passed=passed&&i.value().toObject()["ok"].toBool();result["ok"]=passed;auto bytes=QJsonDocument(result).toJson();if(!report.isEmpty())jl::writeBytes(report,bytes);qInfo().noquote()<<bytes;return passed?0:2;}jl::LauncherWindow w;w.show();return app.exec();}catch(const std::exception &e){auto reason=jl::errorText(e);if(!report.isEmpty())try{jl::writeBytes(report,QJsonDocument(QJsonObject{{"ok",false},{"error",reason}}).toJson());}catch(...){}qCritical().noquote()<<reason;return 1;}}

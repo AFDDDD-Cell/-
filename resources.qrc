@@ -1,0 +1,40 @@
+<RCC>
+ <qresource prefix="/">
+  <file>resources/ui-reference.json</file>
+  <file>resources/reference-table-frame.png</file>
+  <file>resources/actor-patterns.json</file>
+  <file>resources/attribute-fields.json</file>
+  <file>resources/clear-tables.json</file>
+  <file>resources/extension-sites.json</file>
+  <file>resources/gm-reference.json</file>
+  <file>resources/reload-patterns.json</file>
+  <file>resources/runtime-patterns.json</file>
+  <file>resources/mysql-default.ini</file>
+  <file>resources/licenses/freetype-LICENSE.txt</file>
+  <file>resources/licenses/gcc-COPYING.LIB.txt</file>
+  <file>resources/licenses/gcc-COPYING.RUNTIME.txt</file>
+  <file>resources/licenses/gcc-COPYING.txt</file>
+  <file>resources/licenses/gcc-COPYING3.LIB.txt</file>
+  <file>resources/licenses/gcc-COPYING3.txt</file>
+  <file>resources/licenses/harfbuzz-LICENSE.txt</file>
+  <file>resources/licenses/libpng-LICENSE.txt</file>
+  <file>resources/licenses/mingw-w64-COPYING.MinGW-w64-runtime.txt.txt</file>
+  <file>resources/licenses/mingw-w64-COPYING.MinGW-w64.txt.txt</file>
+  <file>resources/licenses/mingw-w64-COPYING.txt</file>
+  <file>resources/licenses/mingw-w64-ddk-readme.txt.txt</file>
+  <file>resources/licenses/mingw-w64-direct-x-COPYING.lib.txt</file>
+  <file>resources/licenses/mingw-w64-direct-x-readme.txt.txt</file>
+  <file>resources/licenses/mingw-w64-DISCLAIMER.PD.txt</file>
+  <file>resources/licenses/mingw-w64-DISCLAIMER.txt</file>
+  <file>resources/licenses/Qt-LICENSE.GPL3-EXCEPT.txt</file>
+  <file>resources/licenses/Qt-LICENSE.GPL3.txt</file>
+  <file>resources/licenses/Qt-LICENSE.LGPL3.txt</file>
+  <file>resources/licenses/winpthreads-COPYING.txt</file>
+  <file>resources/licenses/zlib-LICENSE.txt</file>
+  <file>resources/third-party.txt</file>
+  <file>resources/licenses/UPX-LICENSE.txt</file>
+  <file>resources/licenses/UPX-COPYING.txt</file>
+   <file>resources/startup-notice.txt</file>
+   <file>resources/online-help.txt</file>
+</qresource>
+</RCC>
